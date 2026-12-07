@@ -1,5 +1,7 @@
 # LACETTİ GLOBAL — website
 
+Live: https://lacetti-global.github.io (GitHub Pages, published from `main`). Mirror: https://lacetti-global.vercel.app
+
 Static four-page site for LACETTİ GLOBAL İç ve Dış Ticaret A.Ş. (Istanbul). No build step: open `index.html` through any static server. TR / EN switch in the header; the choice carries across pages.
 
 - `index.html` — part 1: the company (Art. I–II)
