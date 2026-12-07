@@ -72,6 +72,11 @@ const I18N = {
     s_t:'Sealed.', s_p:'Your letter is open in a new window. Press send there. We reply on working days.', s_again:'Write another letter',
     k_addr:'Office', k_phone:'Phone', k_mail:'Email', v_wa:'Message us',
     f_signed:'Signed in Istanbul.', f_kvkk:'Privacy notice (KVKK)', f_top:'Back to the cover ↑',
+    nav_1:'The company', nav_2:'Goods & markets', nav_3:'How we work', nav_4:'Contact', part:'Part',
+    ph2:'Goods and territory', ph2_l:'What we trade, and where it travels from Istanbul.',
+    ph3:'How we work', ph3_l:'Five steps from your request to delivery, and the terms partners ask about first.',
+    ph4:'Your proposal', ph4_l:'Fill in the letter below. We reply on working days.',
+    next:'Turn the page', back:'Back to the cover',
     hp_cap:'Istanbul, where the routes begin', pin_cap:'Every deal starts on paper.', pr_cap:'Agreed, signed, sealed.',
     msg_hi:'Hello LACETTİ GLOBAL,', msg_subj:'Request from the website'
   },
@@ -132,6 +137,11 @@ const I18N = {
     s_t:'Mühürlendi.', s_p:'Mektubunuz yeni bir pencerede açıldı. Orada gönder’e basın. İş günlerinde yanıt veriyoruz.', s_again:'Yeni bir mektup yazın',
     k_addr:'Ofis', k_phone:'Telefon', k_mail:'E-posta', v_wa:'Bize yazın',
     f_signed:'İstanbul’da imzalandı.', f_kvkk:'KVKK aydınlatma metni', f_top:'Kapağa dön ↑',
+    nav_1:'Şirket', nav_2:'Ürünler ve pazarlar', nav_3:'Çalışma şeklimiz', nav_4:'İletişim', part:'Bölüm',
+    ph2:'Ürünler ve bölge', ph2_l:'Neyin ticaretini yaptığımız ve İstanbul’dan nereye gittiği.',
+    ph3:'Çalışma şeklimiz', ph3_l:'Talebinizden teslimata beş adım ve iş ortaklarının ilk sorduğu koşullar.',
+    ph4:'Teklifiniz', ph4_l:'Aşağıdaki mektubu doldurun. İş günlerinde yanıt veriyoruz.',
+    next:'Sayfayı çevirin', back:'Kapağa dön',
     hp_cap:'İstanbul, yolların başladığı yer', pin_cap:'Her anlaşma kâğıt üzerinde başlar.', pr_cap:'Kararlaştırıldı, imzalandı, mühürlendi.',
     msg_hi:'Merhaba LACETTİ GLOBAL,', msg_subj:'Web sitesinden talep'
   }
@@ -188,6 +198,7 @@ function coverLetters() {
   letters.forEach((l, i) => l.style.setProperty('--i', i));
   if (reduce || !matchMedia('(pointer:fine)').matches) return;
   const cover = $('.cover');
+  if (!cover) return;
   let raf = 0, mx = -9999, my = -9999;
   const paint = () => {
     raf = 0;
@@ -257,22 +268,15 @@ function scrollScene() {
     hdr.classList.toggle('is-hidden', y > lastY && y > vh * .8);
     lastY = y;
 
-    // sheets: tilt in, previous darkens as the next covers it
-    sheets.forEach((s, i) => {
-      const top = tops[i] - y;
-      if (!reduce) s.style.setProperty('--enter', clamp((vh - top) / (vh * .55), 0, 1).toFixed(3));
-      const next = tops[i + 1];
-      const cov = next === undefined ? 0 : clamp(1 - (next - y) / vh, 0, 1);
-      s.style.setProperty('--cover', cov.toFixed(3));
-    });
-
-    // index
+    // index: the article currently under the reader
     let active = -1;
     sheets.forEach((s, i) => { if (tops[i] - y < vh * .45) active = i; });
     const ftr = document.querySelector('.ftr').getBoundingClientRect().top;
+    const id = active >= 0 ? sheets[active].id : '';
     toc.classList.toggle('is-on', active >= 0 && ftr > vh * .75);
-    tocLinks.forEach((a, i) => a.classList.toggle('is-active', i === active));
-    toc.classList.toggle('on-dark', active >= 0 && sheets[active].classList.contains('sheet--ink') && tops[active + 1] - y > vh * .5);
+    tocLinks.forEach(a => a.classList.toggle('is-active', !!id && a.getAttribute('href').endsWith('#' + id)));
+    const nextTop = tops[active + 1] === undefined ? Infinity : tops[active + 1];
+    toc.classList.toggle('on-dark', active >= 0 && sheets[active].classList.contains('sheet--ink') && nextTop - y > vh * .5);
 
     // goods: the row nearest the centre lights up and swaps the photograph
     let best = -1, bestD = Infinity;
@@ -352,6 +356,7 @@ function sizeInput(inp) {
 
 function letter() {
   const form = $('#letter'), err = $('#letterErr'), sent = $('#sent');
+  if (!form) return;
   $$('.blank input', form).forEach(inp => {
     sizeInput(inp);
     inp.addEventListener('input', () => { sizeInput(inp); inp.parentElement.classList.remove('bad'); err.textContent = ''; });
@@ -402,6 +407,12 @@ function letter() {
 function footerLight() {
   const fw = $('.ftr-word');
   if (!fw || reduce) return;
+  // the gold shine runs only while the footer is on screen
+  const shine = $('.fw-line');
+  if (shine && shine.pauseAnimations && 'IntersectionObserver' in window) {
+    shine.pauseAnimations();
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? shine.unpauseAnimations() : shine.pauseAnimations())).observe(fw);
+  }
   let raf = 0, x = -999, y = -999;
   const set = () => { raf = 0; fw.style.setProperty('--mx', x + 'px'); fw.style.setProperty('--my', y + 'px'); };
   fw.addEventListener('pointermove', e => {
@@ -421,6 +432,12 @@ function footerLight() {
     $$('.ink').forEach(el => el.classList.add('in'));
   }));
   fillContacts();
+  const burger = $('.burger'), pnav = $('#pnav');
+  if (burger && pnav) burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    pnav.classList.toggle('open', open);
+  });
   coverLetters();
   reveals();
   scrollScene();
@@ -430,5 +447,5 @@ function footerLight() {
   const ready = () => document.body.classList.add('is-ready');
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
   setTimeout(ready, 1500);
-  setTimeout(() => { const c = $('.curtain'); if (c) c.remove(); }, 2400);
+  setTimeout(() => { const c = $('.curtain'); if (c) c.remove(); }, document.documentElement.classList.contains('seen') ? 0 : 2400);
 })();

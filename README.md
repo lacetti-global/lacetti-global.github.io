@@ -1,8 +1,11 @@
 # LACETTİ GLOBAL — website
 
-Static one-page site for LACETTİ GLOBAL İç ve Dış Ticaret A.Ş. (Istanbul). No build step: open `index.html` through any static server.
+Static four-page site for LACETTİ GLOBAL İç ve Dış Ticaret A.Ş. (Istanbul). No build step: open `index.html` through any static server. TR / EN switch in the header; the choice carries across pages.
 
-- `index.html` — the page (TR / EN, switch in the header)
+- `index.html` — part 1: the company (Art. I–II)
+- `goods.html` — part 2: goods and markets (Art. III–IV)
+- `process.html` — part 3: how we work, terms (Art. V–VI)
+- `contact.html` — part 4: request form and contacts (Art. VII)
 - `kvkk.html` — privacy notice (KVKK)
 - `assets/css/style.css`, `assets/js/main.js`
 - `assets/fonts/` — Newsreader (SIL Open Font License, see `OFL-Newsreader.txt`)
