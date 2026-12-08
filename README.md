@@ -2,7 +2,7 @@
 
 Live: https://lacetti-global.github.io (GitHub Pages, published from `main`). Mirror: https://lacetti-global.vercel.app
 
-Static four-page site for LACETTİ GLOBAL İç ve Dış Ticaret A.Ş. (Istanbul). No build step: open `index.html` through any static server. TR / EN switch in the header; the choice carries across pages.
+Static four-page site for LACETTİ GLOBAL İç ve Dış Ticaret A.Ş. (Istanbul): auto spare parts, industrial machinery, vehicles and machine equipment. No build step: open `index.html` through any static server. TR / EN switch in the header; the choice carries across pages.
 
 - `index.html` — part 1: the company (Art. I–II)
 - `goods.html` — part 2: goods and markets (Art. III–IV)
