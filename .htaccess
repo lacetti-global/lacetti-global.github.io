@@ -1,0 +1,29 @@
+# LACETTİ GLOBAL — Hostinger (LiteSpeed/Apache)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /index.html
+
+RewriteEngine On
+
+# one address: https://lacettiglobal.com (no www)
+RewriteCond %{HTTP_HOST} ^www\.lacettiglobal\.com$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} lacettiglobal\.com$ [NC]
+RewriteRule ^ https://lacettiglobal.com%{REQUEST_URI} [L,R=301]
+
+# repository and service files are not part of the site
+RewriteRule (^|/)\.git(/|$) - [F,L]
+RewriteRule ^(README\.md|vercel\.json|\.vercelignore|\.gitignore|\.nojekyll|\.env.*)$ - [F,L,NC]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # pages revalidate so an update shows at once; css/js carry ?v= tags, replaced photos get new names
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|webp|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

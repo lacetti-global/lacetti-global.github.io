@@ -29,10 +29,7 @@ Then open http://127.0.0.1:8765. Opening the file directly from disk blocks the 
 
 Pages load `style.css` and `main.js` with a version tag (`?v=20261208c`). After changing either file, change the tag in all five HTML pages so browsers fetch the new copy at once. A replaced photo gets a new file name for the same reason.
 
-## Dokploy
-
-`Dockerfile` builds an nginx image with the site (`nginx.conf`: pages revalidate on every visit, `assets/` cache for 7 days). In Dokploy: Application → Provider GitHub `lacetti-global/lacetti-global.github.io`, branch `main` → Build type `Dockerfile` → container port `80` → add the domain with HTTPS (Let's Encrypt).
 
 ## Search (SEO)
 
-Main domain: https://lacettiglobal.com. Every page has a canonical link to it; `robots.txt` and `sitemap.xml` point there too. The Vercel mirror sends `X-Robots-Tag: noindex` (`vercel.json`). The cover carries schema.org data (WebSite + Organization). When pages are added, add them to `sitemap.xml`.
+Main domain: https://lacettiglobal.com. Every page has a canonical link to it; `robots.txt` and `sitemap.xml` point there too. On Hostinger, `.htaccess` forces https://lacettiglobal.com (no www), sets caching and hides repository files. The Vercel mirror sends `X-Robots-Tag: noindex` (`vercel.json`). The cover carries schema.org data (WebSite + Organization). When pages are added, add them to `sitemap.xml`.
