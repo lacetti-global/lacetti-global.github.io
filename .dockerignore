@@ -1,0 +1,7 @@
+.git
+.env*
+.vercel
+.vercelignore
+.gitignore
+.nojekyll
+README.md
