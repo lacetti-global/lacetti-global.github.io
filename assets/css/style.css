@@ -187,7 +187,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;op
 .good.lit .g-t{color:var(--paper)}
 .good:hover .g-t{color:var(--gold);font-style:italic;letter-spacing:.01em}
 .g-d{grid-column:2;max-height:0;overflow:hidden;font-size:15px;line-height:1.5;color:rgba(244,239,230,.72);opacity:0;transform:translateY(-6px);transition:max-height .7s var(--ease),opacity .6s var(--ease),transform .6s var(--ease),margin .6s var(--ease)}
-.good.lit .g-d,.good:hover .g-d{max-height:4em;margin-top:8px;opacity:1;transform:none}
+.good.lit .g-d,.good:hover .g-d{max-height:7em;margin-top:8px;opacity:1;transform:none}
 .goods-note{margin-top:40px;font:italic 400 clamp(18px,1.8vw,24px)/1.4 var(--serif);color:rgba(244,239,230,.8)}
 
 /* IV — territory */
