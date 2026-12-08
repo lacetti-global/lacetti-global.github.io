@@ -24,3 +24,7 @@ python -m http.server 8765
 ```
 
 Then open http://127.0.0.1:8765. Opening the file directly from disk blocks the web fonts in Chrome.
+
+## Updating
+
+Pages load `style.css` and `main.js` with a version tag (`?v=20261208c`). After changing either file, change the tag in all five HTML pages so browsers fetch the new copy at once. A replaced photo gets a new file name for the same reason.
