@@ -38,7 +38,7 @@ const I18N = {
     g1t:'Auto spare parts', g1d:'Engine, brake, suspension, filters, electrics and body parts, original (OEM) and aftermarket',
     g2t:'Cars & commercial vehicles', g2d:'Passenger cars, vans, trucks and buses, new and used',
     g3t:'Industrial machinery', g3d:'CNC machines, production and packaging lines, compressors, generators',
-    g4t:'Construction & farm machines', g4d:'Excavators, loaders, forklifts, tractors and attachments, with their spare parts',
+    g4t:'Construction, farm & gym machines', g4d:'Excavators, loaders, forklifts, tractors and attachments; gym equipment: power racks, cable machines, treadmills',
     g5t:'Machine equipment & components', g5d:'Hydraulics, pumps, electric motors, bearings, gearboxes, seals',
     g6t:'Workshop equipment', g6d:'Vehicle lifts, diagnostic tools, wheel balancers, alignment systems, tools',
     g_note:'Not on the list? Send the part number, the model or the specification, and we will find it.',
@@ -103,7 +103,7 @@ const I18N = {
     g1t:'Otomotiv yedek parça', g1d:'Motor, fren, süspansiyon, filtre, elektrik ve kaporta parçaları; orijinal (OEM) ve muadil',
     g2t:'Otomobil ve ticari araç', g2d:'Binek otomobil, hafif ticari araç, kamyon ve otobüs; sıfır ve ikinci el',
     g3t:'Endüstriyel makine', g3d:'CNC tezgâhları, üretim ve paketleme hatları, kompresör, jeneratör',
-    g4t:'İş ve tarım makineleri', g4d:'Ekskavatör, yükleyici, forklift, traktör ve ataşmanlar; yedek parçalarıyla birlikte',
+    g4t:'İş, tarım ve spor makineleri', g4d:'Ekskavatör, yükleyici, forklift, traktör ve ataşmanlar; spor salonu ekipmanları: kafes sistemleri, kablolu istasyonlar, koşu bantları',
     g5t:'Makine ekipmanı ve bileşen', g5d:'Hidrolik, pompa, elektrik motoru, rulman, redüktör, conta',
     g6t:'Servis ekipmanı', g6d:'Araç lifti, arıza tespit cihazı, balans makinesi, rot ayar sistemi, el aletleri',
     g_note:'Listede yok mu? Parça numarasını, modeli veya teknik şartnameyi gönderin, biz bulalım.',
@@ -248,6 +248,11 @@ function scrollScene() {
     if (count) count.textContent = String(i + 1).padStart(2, '0');
     gActive = i;
   };
+  const gw = $('.goods-wrap');
+  if (gw && views.length && 'IntersectionObserver' in window) {
+    const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); views.forEach(v => { v.loading = 'eager'; v.decode && v.decode().catch(() => {}); }); } }, { rootMargin: '600px 0px' });
+    pre.observe(gw);
+  }
   goods.forEach((g, i) => {
     g.addEventListener('pointerenter', () => { gHover = i; setGood(i); goods.forEach((o, k) => o.classList.toggle('lit', k === i)); });
     g.addEventListener('pointerleave', () => { gHover = -1; });
@@ -263,6 +268,13 @@ function scrollScene() {
   const update = () => {
     ticking = false;
     const y = scrollY, vh = innerHeight;
+    // reads
+    const ftr = document.querySelector('.ftr').getBoundingClientRect().top;
+    const gRects = goods.map(g => g.getBoundingClientRect());
+    const heroR = hero && hero.getBoundingClientRect(), pinR = pin && pin.getBoundingClientRect();
+    const bandR = band && band.getBoundingClientRect(), pwR = pw && pw.getBoundingClientRect(), terR = ter && ter.getBoundingClientRect();
+    const rowMax = rows.map(row => Math.max(0, row.scrollWidth - innerWidth));
+    // writes
 
     hdr.classList.toggle('is-scrolled', y > 40);
     hdr.classList.toggle('is-hidden', y > lastY && y > vh * .8);
@@ -271,7 +283,6 @@ function scrollScene() {
     // index: the article currently under the reader
     let active = -1;
     sheets.forEach((s, i) => { if (tops[i] - y < vh * .45) active = i; });
-    const ftr = document.querySelector('.ftr').getBoundingClientRect().top;
     const id = active >= 0 ? sheets[active].id : '';
     toc.classList.toggle('is-on', active >= 0 && ftr > vh * .75);
     tocLinks.forEach(a => a.classList.toggle('is-active', !!id && a.getAttribute('href').endsWith('#' + id)));
@@ -281,41 +292,42 @@ function scrollScene() {
     // goods: the row nearest the centre lights up and swaps the photograph
     let best = -1, bestD = Infinity;
     goods.forEach((g, i) => {
-      const r = g.getBoundingClientRect();
+      const r = gRects[i];
       const c = (r.top + r.height / 2 - vh / 2) / vh;
       if (Math.abs(c) < bestD) { bestD = Math.abs(c); best = i; }
-      if (!reduce && innerWidth > 980) g.style.setProperty('--x', (c * 14 * (i % 2 ? -1 : 1)).toFixed(1)); else g.style.setProperty('--x', 0);
+      const x = (!reduce && innerWidth > 980 && r.bottom > 0 && r.top < vh) ? (c * 14 * (i % 2 ? -1 : 1)).toFixed(1) : '0';
+      if (g.dataset.x !== x) { g.dataset.x = x; g.style.setProperty('--x', x); }
     });
     if (gHover < 0 && bestD < .6) { goods.forEach((g, i) => g.classList.toggle('lit', i === best)); setGood(best); }
 
     if (!reduce) {
       // cover photo opens from a framed window to full bleed
       if (hero) {
-        const r = hero.getBoundingClientRect();
+        const r = heroR;
         hero.style.setProperty('--hp', clamp(r.top / (vh * .85), 0, 1).toFixed(3));
         hero.style.setProperty('--py', Math.max(0, -r.top * .22).toFixed(1));
       }
       if (pin) {
-        const r = pin.getBoundingClientRect(), c = (r.top + r.height / 2 - vh / 2) / vh;
+        const r = pinR, c = (r.top + r.height / 2 - vh / 2) / vh;
         pin.style.setProperty('--py2', (c * -50).toFixed(1));
         pin.style.setProperty('--pp', clamp(1 - Math.abs(c) * 2.2, 0, 1).toFixed(3));
       }
       if (band) {
-        const r = band.getBoundingClientRect();
+        const r = bandR;
         band.style.setProperty('--ty2', ((r.top + r.height / 2 - vh / 2) * -.18).toFixed(1));
       }
       if (pw) {
-        const r = pw.getBoundingClientRect();
+        const r = pwR;
         $('.proc-photo').style.setProperty('--sp', clamp((vh - r.top) / (vh + r.height), 0, 1).toFixed(3));
       }
     }
 
     // territory: two lines slide in opposite directions
     if (ter && !reduce) {
-      const r = ter.getBoundingClientRect();
+      const r = terR;
       const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-      rows.forEach(row => {
-        const max = Math.max(0, row.scrollWidth - innerWidth);
+      rows.forEach((row, k) => {
+        const max = rowMax[k];
         const dir = Number(row.dataset.dir);
         row.style.setProperty('--tx', (dir > 0 ? -p * max : -(1 - p) * max).toFixed(1));
       });

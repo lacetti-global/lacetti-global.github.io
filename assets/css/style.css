@@ -183,11 +183,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;op
 .good{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;column-gap:16px;padding:clamp(14px,1.8vw,24px) 0;border-bottom:1px solid rgba(244,239,230,.18);cursor:default}
 .g-n{font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--gold)}
 .g-t{font:300 clamp(24px,2.5vw,40px)/1.15 var(--serif);color:rgba(244,239,230,.42);
-  transition:color .7s var(--ease),letter-spacing .8s var(--ease);transform:translateX(calc(var(--x,0) * 1px))}
+  transition:color .7s var(--ease);transform:translateX(calc(var(--x,0) * 1px));will-change:transform}
 .good.lit .g-t{color:var(--paper)}
-.good:hover .g-t{color:var(--gold);font-style:italic;letter-spacing:.01em}
-.g-d{grid-column:2;max-height:0;overflow:hidden;font-size:15px;line-height:1.5;color:rgba(244,239,230,.72);opacity:0;transform:translateY(-6px);transition:max-height .7s var(--ease),opacity .6s var(--ease),transform .6s var(--ease),margin .6s var(--ease)}
-.good.lit .g-d,.good:hover .g-d{max-height:7em;margin-top:8px;opacity:1;transform:none}
+.good:hover .g-t{color:var(--gold);font-style:italic}
+/* the description always keeps its space, so rows never change height while scrolling; only opacity animates */
+.g-d{grid-column:2;margin-top:8px;font-size:15px;line-height:1.5;color:rgba(244,239,230,.72);opacity:.5;transition:opacity .6s var(--ease)}
+.good.lit .g-d,.good:hover .g-d{opacity:1}
 .goods-note{margin-top:40px;font:italic 400 clamp(18px,1.8vw,24px)/1.4 var(--serif);color:rgba(244,239,230,.8)}
 
 /* IV — territory */
