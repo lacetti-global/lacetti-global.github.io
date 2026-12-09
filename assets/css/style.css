@@ -105,7 +105,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;op
   transform:translateY(var(--ty,0))}
 .js .word .l{opacity:0;transform:translateY(.4em);filter:blur(10px)}
 .js .is-ready .word .l{animation:letterIn 1.2s var(--ease) forwards;animation-delay:calc(1.5s + var(--i)*.08s)}
-@keyframes letterIn{to{opacity:1;transform:translateY(var(--ty,0));filter:blur(0)}}
+@keyframes letterIn{to{opacity:1;transform:translateY(var(--ty,0));filter:none}}
 .word .dia{position:absolute;left:50%;top:-.2em;width:.12em;height:.19em;margin-left:-.06em;background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .js .word .dia{opacity:0;transform:translateY(-1.4em) rotate(-180deg)}
 .js .is-ready .word .dia{animation:diaDrop 1s cubic-bezier(.3,1.5,.5,1) 2.45s forwards}
@@ -519,3 +519,11 @@ main{overflow-x:clip}
   .blank{padding:9px 0;margin-top:-9px;margin-bottom:-9px}
   .blank em{top:calc(100% - 9px)}
 }
+/* phones: the display cut's hairlines (T bars) vanish below ~1px, so the wordmark gets a sturdier cut */
+@media (max-width:600px){
+  .word .l{font-variation-settings:"wght" 400,"opsz" 30}
+  .word-main{letter-spacing:.02em}
+}
+/* once the letters have landed, drop the animation so no filter layer is left on them */
+.word-done .word .l{animation:none!important;opacity:1;filter:none;transform:translateY(var(--ty,0))}
+.word-done .word .dia{animation:none!important;opacity:1;transform:none}

@@ -462,4 +462,5 @@ function footerLight() {
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
   setTimeout(ready, 1500);
   setTimeout(() => { const c = $('.curtain'); if (c) c.remove(); }, document.documentElement.classList.contains('seen') ? 0 : 2400);
+  setTimeout(() => document.body.classList.add('word-done'), document.documentElement.classList.contains('seen') ? 2200 : 4200);
 })();
