@@ -369,6 +369,8 @@ function sizeInput(inp) {
 function letter() {
   const form = $('#letter'), err = $('#letterErr'), sent = $('#sent');
   if (!form) return;
+  // a tap anywhere on a blank (including its label) focuses the field
+  $$('.blank', form).forEach(b => b.addEventListener('click', e => { if (e.target.tagName !== 'INPUT') $('input', b).focus(); }));
   $$('.blank input', form).forEach(inp => {
     sizeInput(inp);
     inp.addEventListener('input', () => { sizeInput(inp); inp.parentElement.classList.remove('bad'); err.textContent = ''; });

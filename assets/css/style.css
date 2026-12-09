@@ -495,3 +495,27 @@ main{overflow-x:clip}
 
 /* small screens: blank labels stay inside the letter */
 @media (max-width:600px){.blank em{letter-spacing:.12em}.blank input{min-width:7ch}}
+
+/* ---------- mobile polish ---------- */
+/* "read the dossier": the line ends in an arrowhead, so it reads as "scroll down" */
+.cover-read{position:relative}
+.cover-read::after{content:"";position:absolute;right:-3px;bottom:1px;width:7px;height:7px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg)}
+@media (max-width:980px){
+  /* the next-page arrow stays visible on phones */
+  .turn{grid-template-columns:1fr auto;align-items:end}
+  .turn-a{display:block;font-size:clamp(34px,9vw,56px);line-height:1;padding-bottom:4px}
+  .turn::after{transform:scaleX(1);opacity:.18}
+  /* the photo no longer drifts up over the register list */
+  .pin{transform:rotate(1.6deg)!important}
+}
+@media (max-width:600px){
+  .cover-top{flex-wrap:wrap;white-space:normal;justify-content:flex-start;row-gap:10px;column-gap:18px}
+  .phead-bg{top:auto;bottom:6px;transform:none;font-size:120px;-webkit-text-stroke-color:rgba(122,95,48,.22);animation:none}
+}
+/* bigger touch targets */
+@media (pointer:coarse){
+  .lang button{min-height:34px;min-width:42px}
+  .ftr-bot a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .blank{padding:9px 0;margin-top:-9px;margin-bottom:-9px}
+  .blank em{top:calc(100% - 9px)}
+}
